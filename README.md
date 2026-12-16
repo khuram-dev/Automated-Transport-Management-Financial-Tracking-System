@@ -1,41 +1,100 @@
-<h1 align="center">Hi 👋, I'm Khuram Shehzad</h1>
-<h3 align="center">A passionate frontend developer from Pakistan</h3>
+# Cloud-Based Logistics & Fleet Management System
 
-<p align="right">
-  <img src="https://assets-v2.lottiefiles.com/a/1b61a708-1178-11ee-ac4b-bbd057270897/JVWjBxRca0.gif" width="300" style="border-radius:50%;" />
-</p>
+### Transport Management System
 
-<p align="left"> <img src="https://komarev.com/ghpvc/?username=khuram-dev&label=Profile%20views&color=0e75b6&style=flat" alt="khuram-dev" /> </p>
+Digitizing manual ledger and **"Hisab Kitab"** for trucking operations.
 
-- 🔭 I’m currently working on [Transport-System](https://github.com/khuram-dev/Transport-System.git)
+A cloud-based web application designed to replace paper registers for a transport business managing **35–40 trucks**. The system centralizes fleet operations, bookings, trip expenses, client payments, driver payroll, and profit/loss reporting.
 
-- 🌱 I’m currently learning **Web Development (HTML,CSS,React, JavaScript)**
+## Problem
 
-- 👨‍💻 All of my projects are available at [https://github.com/khuram-dev/Transport-System.git](https://github.com/khuram-dev/Transport-System.git)
+Transport businesses that rely on physical registers face:
 
-- 📝 I regularly write articles on Web development & tech (“Not yet”))
+- Risk of damaged, lost, or altered records
+- Calculation errors in driver salaries, fuel, and trip expenses
+- Difficulty calculating monthly profit/loss or individual vehicle performance
+- Delays when checking bookings and vehicle availability
 
-- 💬 Ask me about **Frontend development, React, UI/UX**
+## Key Modules
 
-- 📫 How to reach me **khuramshehzad8586@gmail.com**
+### Fleet & Driver Management
+- Vehicle profiles with plate number, engine number, model, year, fitness and insurance expiry
+- Driver profiles with contact details, license information, assigned vehicle, and status
+- Expiry alerts for vehicle and driver documents
+- Out-source contractor management
 
-- ⚡ Fun fact **I debug more than I code 😄**
+### Booking & Trip Management
+- Consignment/booking entry with client, origin, destination, commodity, and agreed freight rate
+- Assign bookings to an in-house driver or an out-source contractor
+- Trip lifecycle tracking: **Pending → In Transit → Delivered → Paid**
 
-<h3 align="left">Connect with me:</h3>
-<p align="left">
-<a href="https://dev.to/abc11" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/devto.svg" alt="abc11" height="30" width="40" /></a>
-<a href="https://twitter.com/kshehzad8126d" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/twitter.svg" alt="kshehzad8126d" height="30" width="40" /></a>
-<a href="https://linkedin.com/in/khuramshehzad04" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/linked-in-alt.svg" alt="khuramshehzad04" height="30" width="40" /></a>
-<a href="https://codesandbox.com/cdsander" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/codesandbox.svg" alt="cdsander" height="30" width="40" /></a>
-<a href="https://fb.com/khuram shehzd niazi" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/facebook.svg" alt="khuram shehzd niazi" height="30" width="40" /></a>
-<a href="https://instagram.com/khuram5617" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/instagram.svg" alt="khuram5617" height="30" width="40" /></a>
-</p>
+### Financial Ledger — "Hisab Engine"
+- Trip expenses: fuel, toll/gate pass, maintenance, kharcha, agent commission, outsource expense, and VAT
+- Client revenue and outstanding balance tracking
+- Accounts, transactions, quotations, and company expenses
+- Driver salary and commission payroll
 
-<h3 align="left">Languages and Tools:</h3>
-<p align="left"> <a href="https://azure.microsoft.com/en-in/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/microsoft_azure/microsoft_azure-icon.svg" alt="azure" width="40" height="40"/> </a> <a href="https://www.w3schools.com/css/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original-wordmark.svg" alt="css3" width="40" height="40"/> </a> <a href="https://www.w3.org/html/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original-wordmark.svg" alt="html5" width="40" height="40"/> </a> <a href="https://www.adobe.com/in/products/illustrator.html" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/adobe_illustrator/adobe_illustrator-icon.svg" alt="illustrator" width="40" height="40"/> </a> <a href="https://www.java.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg" alt="java" width="40" height="40"/> </a> <a href="https://www.mysql.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original-wordmark.svg" alt="mysql" width="40" height="40"/> </a> <a href="https://www.python.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="python" width="40" height="40"/> </a> </p>
+Net profit per trip:
 
-<p><img align="left" src="https://github-readme-stats.vercel.app/api/top-langs?username=khuram-dev&show_icons=true&locale=en&layout=compact" alt="khuram-dev" /></p>
+```text
+Net Profit = Total Revenue - (Fuel + Driver Expenses + Toll + Maintenance + Kharcha + Agent Commission + VAT)
+```
 
-<p>&nbsp;<img align="center" src="https://github-readme-stats.vercel.app/api?username=khuram-dev&show_icons=true&locale=en" alt="khuram-dev" /></p>
+### Reporting & Analytics
+- Revenue and expense dashboards
+- Daily, weekly, and monthly profit/loss reports
+- Driver payroll summaries
+- Vehicle performance reports
 
-<p><img align="center" src="https://github-readme-streak-stats.herokuapp.com/?user=khuram-dev&" alt="khuram-dev" /></p>
+### Authentication & Roles
+- **Super Admin (Business Owner):** full access, financial reports, user and system management
+- **Fleet Manager (Staff):** bookings, fuel/expense entry, trip status, and driver management
+- Role-based access control with granular permissions
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Backend | Laravel 11 (PHP 8.2+) |
+| Admin Panel | Filament PHP v4 |
+| Reactive Frontend | Livewire 3 |
+| JavaScript | Alpine.js 3 |
+| Styling | Tailwind CSS 3 |
+| Database | MySQL 8.x |
+| Authentication | Laravel Fortify / Sanctum |
+| Authorization | Filament Shield + Spatie Permission |
+| Deployment | Cloud Linux server, Nginx, PHP-FPM, HTTPS |
+
+This is the **TALL Stack**: Tailwind CSS, Alpine.js, Laravel, and Livewire.
+
+## Project Documentation
+
+- [Project Proposal](PROJECT%20PROPOSAL.pdf)
+- [Software Requirements Specification (SRS)](SOFTWARE%20REQUIREMENTS%20SPECIFICATION.pdf)
+- [Software Design Document (SDD)](SDD_Fleet_Management_System%20(3).pdf)
+- [Documentation index](docs/README.md)
+- [Development roadmap](docs/ROADMAP.md)
+
+## Development Phases
+
+1. Requirement analysis and database schema design
+2. Core modules: vehicles, drivers, clients, and locations
+3. Financial module: bookings, expenses, revenues, and payroll
+4. Reporting engine, dashboard charts, testing, and bug fixes
+5. Cloud deployment, client training, and documentation finalization
+
+## Academic Context
+
+Final-year project for the Bachelor of Science in Information Technology at **The Islamia University of Bahawalpur**.
+
+- **Developer:** Khuram Shehzad
+- **Supervisor:** Dr. Kareem Nawaz
+- **Session:** 2023–2027
+
+## Author
+
+**Khuram Shehzad**  
+Final-year IT student and developer from Bahawalpur, Pakistan.
+
+- GitHub: https://github.com/khuram-dev
+- LinkedIn: https://linkedin.com/in/khuramshehzad04
