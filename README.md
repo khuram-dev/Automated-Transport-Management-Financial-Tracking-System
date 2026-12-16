@@ -1,100 +1,47 @@
 # Cloud-Based Logistics & Fleet Management System
 
-### Transport Management System
+Transport Management System digitizing manual ledger / "Hisab Kitab" for a trucking business managing 35–40 trucks. Final-year project (BS Information Technology, The Islamia University of Bahawalpur).
 
-Digitizing manual ledger and **"Hisab Kitab"** for trucking operations.
+**Stack:** Laravel 11, Blade + Tailwind CSS, SQLite for local development (migrations are MySQL-compatible). Filament/Livewire admin is planned in a later phase.
 
-A cloud-based web application designed to replace paper registers for a transport business managing **35–40 trucks**. The system centralizes fleet operations, bookings, trip expenses, client payments, driver payroll, and profit/loss reporting.
+## What works now (Phase 1 + 2 core)
+- Login with roles: `super_admin`, `fleet_manager`
+- Dashboard: vehicles, drivers, clients, active/pending trips, revenue, expenses, profit, collected, outstanding
+- CRUD: Vehicles, Drivers, Clients, Bookings/Trips, Trip Expenses, Payments
+- Booking lifecycle: Pending → In Transit → Delivered → Paid, with status filter and quick status update
+- Per-booking Hisab Kitab: freight − expenses = profit; payments tracked against freight for outstanding balance
+- Expense categories: fuel, toll, maintenance, kharcha, commission, other
+- Seeded demo data: Pakistani routes (Bahawalpur, Lahore, Karachi, Faisalabad, Multan…), plate numbers, drivers, clients
 
-## Problem
+## Setup & run
+Requirements: PHP 8.2+, Composer.
 
-Transport businesses that rely on physical registers face:
-
-- Risk of damaged, lost, or altered records
-- Calculation errors in driver salaries, fuel, and trip expenses
-- Difficulty calculating monthly profit/loss or individual vehicle performance
-- Delays when checking bookings and vehicle availability
-
-## Key Modules
-
-### Fleet & Driver Management
-- Vehicle profiles with plate number, engine number, model, year, fitness and insurance expiry
-- Driver profiles with contact details, license information, assigned vehicle, and status
-- Expiry alerts for vehicle and driver documents
-- Out-source contractor management
-
-### Booking & Trip Management
-- Consignment/booking entry with client, origin, destination, commodity, and agreed freight rate
-- Assign bookings to an in-house driver or an out-source contractor
-- Trip lifecycle tracking: **Pending → In Transit → Delivered → Paid**
-
-### Financial Ledger — "Hisab Engine"
-- Trip expenses: fuel, toll/gate pass, maintenance, kharcha, agent commission, outsource expense, and VAT
-- Client revenue and outstanding balance tracking
-- Accounts, transactions, quotations, and company expenses
-- Driver salary and commission payroll
-
-Net profit per trip:
-
-```text
-Net Profit = Total Revenue - (Fuel + Driver Expenses + Toll + Maintenance + Kharcha + Agent Commission + VAT)
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+touch database/database.sqlite
+php artisan migrate:fresh --seed
+php artisan serve
 ```
 
-### Reporting & Analytics
-- Revenue and expense dashboards
-- Daily, weekly, and monthly profit/loss reports
-- Driver payroll summaries
-- Vehicle performance reports
+Open http://127.0.0.1:8000
 
-### Authentication & Roles
-- **Super Admin (Business Owner):** full access, financial reports, user and system management
-- **Fleet Manager (Staff):** bookings, fuel/expense entry, trip status, and driver management
-- Role-based access control with granular permissions
+### Demo logins (change before any real deployment)
+- Super Admin: `admin@transport.local` / `password`
+- Fleet Manager: `manager@transport.local` / `password`
 
-## Tech Stack
+### Tests
+```bash
+php artisan test
+```
 
-| Layer | Technology |
-|---|---|
-| Backend | Laravel 11 (PHP 8.2+) |
-| Admin Panel | Filament PHP v4 |
-| Reactive Frontend | Livewire 3 |
-| JavaScript | Alpine.js 3 |
-| Styling | Tailwind CSS 3 |
-| Database | MySQL 8.x |
-| Authentication | Laravel Fortify / Sanctum |
-| Authorization | Filament Shield + Spatie Permission |
-| Deployment | Cloud Linux server, Nginx, PHP-FPM, HTTPS |
+### Using MySQL instead of SQLite
+Set in `.env`: `DB_CONNECTION=mysql`, `DB_HOST`, `DB_PORT=3306`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, then run `php artisan migrate:fresh --seed`.
 
-This is the **TALL Stack**: Tailwind CSS, Alpine.js, Laravel, and Livewire.
-
-## Project Documentation
-
-- [Project Proposal](PROJECT%20PROPOSAL.pdf)
-- [Software Requirements Specification (SRS)](SOFTWARE%20REQUIREMENTS%20SPECIFICATION.pdf)
-- [Software Design Document (SDD)](SDD_Fleet_Management_System%20(3).pdf)
-- [Documentation index](docs/README.md)
-- [Development roadmap](docs/ROADMAP.md)
-
-## Development Phases
-
-1. Requirement analysis and database schema design
-2. Core modules: vehicles, drivers, clients, and locations
-3. Financial module: bookings, expenses, revenues, and payroll
-4. Reporting engine, dashboard charts, testing, and bug fixes
-5. Cloud deployment, client training, and documentation finalization
-
-## Academic Context
-
-Final-year project for the Bachelor of Science in Information Technology at **The Islamia University of Bahawalpur**.
-
-- **Developer:** Khuram Shehzad
-- **Supervisor:** Dr. Kareem Nawaz
-- **Session:** 2023–2027
-
-## Author
-
-**Khuram Shehzad**  
-Final-year IT student and developer from Bahawalpur, Pakistan.
-
-- GitHub: https://github.com/khuram-dev
-- LinkedIn: https://linkedin.com/in/khuramshehzad04
+## Roadmap / next phases
+1. ✅ Requirements & database design
+2. ✅ Core fleet modules (vehicles, drivers, clients, bookings)
+3. 🔜 Financial module hardening: driver payroll, agent commission settlement, accounts/transactions, quotations
+4. 🔜 Reporting & analytics: monthly profit/loss, vehicle/driver performance, PDF/Excel export
+5. 🔜 Filament admin panel, role/permission hardening (Spatie Permission), deployment (Linux + Nginx + HTTPS), client training
